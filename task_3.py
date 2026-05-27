@@ -2,6 +2,8 @@ import heapq
 
 
 def min_cost_to_connect_cables(cables):
+    if any(c < 0 for c in cables):
+        raise ValueError("Довжини кабелів не можуть бути від'ємними")
     if not cables:
         return 0
     if len(cables) == 1:
