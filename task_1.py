@@ -2,15 +2,15 @@ class Node:
     def __init__(self, key):
         self.left = None
         self.right = None
-        self.val = key
+        self.key = key
 
 
 def insert(root, key):
     if root is None:
         return Node(key)
-    if key < root.val:
+    if key < root.key:
         root.left = insert(root.left, key)
-    elif key > root.val:
+    elif key > root.key:
         root.right = insert(root.right, key)
     return root
 
@@ -21,7 +21,7 @@ def find_min(root):
     current = root
     while current.left is not None:
         current = current.left
-    return current.val
+    return current.key
 
 
 def parse_values(args):

@@ -2,15 +2,15 @@ class Node:
     def __init__(self, key):
         self.left = None
         self.right = None
-        self.val = key
+        self.key = key
 
 
 def insert(root, key):
     if root is None:
         return Node(key)
-    if key < root.val:
+    if key < root.key:
         root.left = insert(root.left, key)
-    elif key > root.val:
+    elif key > root.key:
         root.right = insert(root.right, key)
     return root
 
@@ -18,7 +18,7 @@ def insert(root, key):
 def sum_tree(root):
     if root is None:
         return 0
-    return root.val + sum_tree(root.left) + sum_tree(root.right)
+    return root.key + sum_tree(root.left) + sum_tree(root.right)
 
 
 def parse_values(args):
